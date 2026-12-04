@@ -1,0 +1,8 @@
+{
+  "name": "TechReform South Sudan",
+  "description": "Inclusive Digital Transformation. Empowering individuals, educational institutions, communities, and organisations in South Sudan through practical technology education, innovation, and accessible technological solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

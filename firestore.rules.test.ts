@@ -1,0 +1,110 @@
+/**
+ * Security Rules Verification Suite (Dirty Dozen Payloads)
+ * Reference specification for TechReform South Sudan Firestore Rules.
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: 'Shadow Field Injection on Inquiry Create',
+    path: '/inquiries/inq-shadow-1',
+    operation: 'create',
+    auth: null,
+    payload: {
+      id: 'inq-shadow-1',
+      type: 'contact',
+      fullName: 'Test Visitor',
+      email: 'visitor@example.org',
+      areaOfInterest: 'General Enquiry',
+      message: 'Attempting to inject an unauthorized field.',
+      status: 'new',
+      isAdmin: true,
+    },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Status Shortcutting on Inquiry Create',
+    path: '/inquiries/inq-status-1',
+    operation: 'create',
+    auth: null,
+    payload: {
+      id: 'inq-status-1',
+      type: 'volunteer',
+      fullName: 'Test Visitor',
+      email: 'visitor@example.org',
+      areaOfInterest: 'ICT Training',
+      message: 'Trying to skip status validation.',
+      status: 'reviewed',
+    },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Unauthenticated PII Read on Inquiries',
+    path: '/inquiries',
+    operation: 'list',
+    auth: null,
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Unverified Admin Email Spoof',
+    path: '/projects/proj-spoof-1',
+    operation: 'create',
+    auth: { uid: 'spoof-uid', token: { email: 'madingdaniel8@gmail.com', email_verified: false } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Self-Assigned Admin Escalation',
+    path: '/admins/attacker-uid',
+    operation: 'create',
+    auth: { uid: 'attacker-uid', token: { email: 'attacker@example.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Project ID Poisoning',
+    path: '/projects/invalid..id..with..dots',
+    operation: 'create',
+    auth: { uid: 'admin-uid', token: { email: 'madingdaniel8@gmail.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Timestamp Spoofing on Project Create',
+    path: '/projects/proj-time-1',
+    operation: 'create',
+    auth: { uid: 'admin-uid', token: { email: 'madingdaniel8@gmail.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Immutable Field Mutation on Project Update',
+    path: '/projects/proj-1',
+    operation: 'update',
+    auth: { uid: 'admin-uid', token: { email: 'madingdaniel8@gmail.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Array Type Poisoning on Project Objectives',
+    path: '/projects/proj-arr-1',
+    operation: 'create',
+    auth: { uid: 'admin-uid', token: { email: 'madingdaniel8@gmail.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Denial-of-Wallet Oversized String',
+    path: '/inquiries/inq-large-1',
+    operation: 'create',
+    auth: null,
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Non-Admin CMS Write',
+    path: '/programmes/prog-1',
+    operation: 'update',
+    auth: { uid: 'user-1', token: { email: 'user@example.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Unprotected Supporting Collection Write',
+    path: '/test/connection',
+    operation: 'create',
+    auth: { uid: 'user-1', token: { email: 'user@example.com', email_verified: true } },
+    expectedResult: 'PERMISSION_DENIED',
+  },
+] as const;

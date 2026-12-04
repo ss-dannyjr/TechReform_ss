@@ -1,0 +1,468 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized TechReform South Sudan administrator account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Organisational project or initiative categorized as ongoing, upcoming, or completed.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ongoing", "upcoming", "completed"]
+        },
+        "focusArea": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "problemStatement": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "objectives": {
+          "type": "array",
+          "description": "List of project objectives (max 10)."
+        },
+        "activities": {
+          "type": "array",
+          "description": "List of planned or ongoing activities (max 12)."
+        },
+        "targetBeneficiaries": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "timeline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "outcomes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "isVerifiedOutcome": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "category",
+        "focusArea",
+        "overview",
+        "problemStatement",
+        "objectives",
+        "activities",
+        "targetBeneficiaries",
+        "location",
+        "timeline",
+        "isVerifiedOutcome",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Core TechReform South Sudan programme area.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "objectives": {
+          "type": "array",
+          "description": "Programme objectives (max 10)."
+        },
+        "targetBeneficiaries": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "keyActivities": {
+          "type": "array",
+          "description": "Key programme activities (max 12)."
+        },
+        "expectedOutcomes": {
+          "type": "array",
+          "description": "Expected programme outcomes (max 10)."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "title",
+        "shortDescription",
+        "overview",
+        "objectives",
+        "targetBeneficiaries",
+        "keyActivities",
+        "expectedOutcomes",
+        "ctaLabel",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "News, updates, and insights publication.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Organisational Announcements",
+            "Technology Education",
+            "Innovation Stories",
+            "Workshop Updates",
+            "Project Highlights",
+            "Youth Innovation",
+            "Digital Transformation"
+          ]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 12000
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "readTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "category",
+        "excerpt",
+        "content",
+        "author",
+        "publishedDate",
+        "readTime",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Volunteer applications, partnership enquiries, and contact form submissions (PII protected).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["volunteer", "partner", "contact"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "organisation": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "areaOfInterest": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "fullName",
+        "email",
+        "areaOfInterest",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable public organisational contact and social placeholders.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "officialEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "officialPhone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "officeLocation": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "isPlaceholderContact": {
+          "type": "boolean"
+        },
+        "socialLinks": {
+          "type": "object"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "officialEmail",
+        "officialPhone",
+        "officeLocation",
+        "isPlaceholderContact",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator registry."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "TechReform South Sudan project portfolio (ongoing, upcoming, completed)."
+    },
+    "/programmes/{programmeId}": {
+      "schema": { "$ref": "#/entities/Programme" },
+      "description": "TechReform South Sudan programmes catalog."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "News & Insights editorial articles."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Volunteer, partnership, and contact form submissions (admin-only reads)."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public contact placeholders and social links."
+    }
+  }
+}
